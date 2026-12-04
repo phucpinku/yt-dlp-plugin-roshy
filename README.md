@@ -17,6 +17,16 @@ Tested on [yt-dlp 2026.11.23](https://github.com/yt-dlp/yt-dlp/releases/tag/2026
 git clone https://github.com/phucpinku/yt-dlp-plugin-roshy.git ~/.config/yt-dlp/plugins/yt-dlp-plugin-roshy
 ```
 
+
+## Install on Window
+
+
+Using powershell
+```sh
+git clone https://github.com/phucpinku/yt-dlp-plugin-roshy.git "$env:APPDATA\yt-dlp\plugins\yt-dlp-plugin-roshy"
+```
+
+
 ## Usage
 ```sh
 yt-dlp [URL]
