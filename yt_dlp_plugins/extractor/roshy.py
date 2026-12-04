@@ -15,6 +15,7 @@ from yt_dlp.utils import (
 class RoshyIE(InfoExtractor):
     IE_NAME = 'roshy'
     _VALID_URL = r'https?://(?:www\.)?roshy\.tv/video/(?P<id>[\w%-]+)/?(?:[?#]|$)'
+    _VIDEO_CODE = re.compile(r'^\[?(?P<code>[A-Z]{2,10}-[0-9]{2,6})(?=$|[\]\s-])', re.ASCII | re.IGNORECASE)
 
     def _real_extract(self, url):
         video_id = self._match_id(url)
@@ -44,9 +45,11 @@ class RoshyIE(InfoExtractor):
                 formats, subtitles = self._extract_m3u8_formats_and_subtitles(
                     stream_url, video_id, 'mp4', m3u8_id='hls', fatal=False, headers=stream_headers)
                 if formats:
+                    title = self._og_search_title(webpage, default=video_id)
+                    video_code = self._VIDEO_CODE.match(title.strip()) or self._VIDEO_CODE.match(video_id)
                     return {
                         'id': video_id,
-                        'title': self._og_search_title(webpage, default=video_id),
+                        'title': video_code['code'].upper() if video_code else title,
                         'thumbnail': url_or_none(player.get('video_poster')) or self._og_search_thumbnail(webpage),
                         'formats': formats,
                         'subtitles': subtitles,
